@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    color: white;
+    background-color: #000;
+}
+
+/* Background setup with dark overlay */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                url('image/background.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+/* Navigation */
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-left: 40px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+/* Main Layout Container */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Typography & Left Content */
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 80px;
+    line-height: 0.9;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.hero-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #ddd;
+}
+
+.explore-btn {
+    padding: 12px 45px;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+
+
+/* General Section Styling */
+.content-section {
+    padding: 80px 8%;
+    background-image: url(image/art.webp);
+    color: #333;
+}
+
+.grey-bg {
+    background: #f9f9f9;
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 25px;
+    
+}
+
+h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: #ff9900; /* A touch of saffron for MP */
+    margin-top: 10px;
+}
+
+/* About Section */
+.about-flex {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text {
+    flex: 2;
+    line-height: 1.8;
+}
+
+.about-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stat {
+    background: #eee;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    color: #ff9900;
+}
+
+/* Section Styling */
+#gallery {
+    padding: 80px 20px;
+    background-image: url(image/art.webp);
+    color: #e9e2e2;
+}
+
+/* Header */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.sub-title {
+    color: #f59e0b;
+    letter-spacing: 2px;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.gallery-header h2 {
+    font-size: 40px;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.gallery-header p {
+    max-width: 600px;
+    margin: auto;
+    opacity: 0.7;
+}
+
+/* ✅ PERFECT GRID (NO GAPS EVER) */
+.gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* ❌ REMOVE ALL SPANS */
+.item-tall,
+.item-wide {
+    grid-column: auto;
+    grid-row: auto;
+}
+
+/* Gallery Item */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    height: 220px; /* fixed size = no void */
+}
+
+/* Image */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+/* Overlay */
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 15px;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+/* Text */
+.overlay-text {
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+.overlay-text h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.overlay-text p {
+    font-size: 12px;
+    color: #f59e0b;
+}
+
+/* Hover */
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-item:hover .overlay-text {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery-item {
+        height: 200px;
+    }
+}
+
+/* Explore Section */
+.explore-section {
+    padding: 60px 6%;
+    background: #020617;
+    color: white;
+}
+
+/* HEADER */
+.explore-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.explore-header h2 {
+    font-size: 36px;
+}
+
+.explore-header p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+/* GRID (MORE FILLED LOOK) */
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* CARD */
+.explore-card {
+    position: relative;
+    height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* IMAGE */
+.explore-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 15px;
+}
+
+/* TEXT */
+.overlay h3 {
+    font-size: 16px;
+}
+
+.overlay p {
+    font-size: 12px;
+    color: #ddd;
+}
+
+/* HOVER */
+.explore-card:hover img {
+    transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .explore-section {
+        padding: 40px 5%;
+    }
+}
+
+
+
+
+
+/* FOOTER */
+.footer {
+    background: #020617;
+    padding: 50px 8%;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer h3, .footer h4 {
+    margin-bottom: 10px;
+}
+
+.footer a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #888;
+}
